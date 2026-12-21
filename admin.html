@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Royal Food Cafe | Admin</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head><body>
+<form class="login" id="lf"><h3>Staff sign in</h3><br>
+  <label for="em">Email</label><input id="em" type="email" required>
+  <label for="pw">Password</label><input id="pw" type="password" required>
+  <button class="btn" style="width:100%">Sign in</button><p id="le" class="gold"></p></form>
+
+<div id="app" hidden>
+<nav class="no-print"><span class="logo">Royal Food Cafe · Staff</span><button class="btn ghost sm" id="out">Sign out</button></nav>
+<div class="wrap">
+  <div class="tabs no-print"><button class="chip on" data-t="orders">Admin dashboard</button><button class="chip" data-t="kitchen">Kitchen</button><button class="chip" data-t="items">Manage menu</button><button class="chip" data-t="qr">Table QR codes</button></div>
+
+  <div id="orders" class="tp"><div class="stats" id="stats"></div><div class="grid" id="ol"></div></div>
+  <div id="kitchen" class="tp" hidden><div class="grid" id="kl"></div></div>
+
+  <div id="items" class="tp" hidden>
+    <form id="mf" class="card" style="padding:1.2rem;margin-bottom:1.5rem"><h3 id="mt">Add food item</h3><br>
+      <input type="hidden" id="mid">
+      <label>Name</label><input id="mn" required>
+      <label>Category</label><input id="mc" required placeholder="Starters, Mains, Desserts…">
+      <label>Price (₹)</label><input id="mp" type="number" min="0" step="0.01" required>
+      <label>Image URL</label><input id="mi" type="url" required>
+      <label>Description</label><textarea id="md" rows="2"></textarea>
+      <div class="acts"><button class="btn">Save item</button><button type="button" class="btn ghost" id="mx">Clear</button><button type="button" class="btn ghost" id="seed">Load sample menu</button></div></form>
+    <div style="overflow:auto"><table><thead><tr><th></th><th>Item</th><th>Category</th><th>Price</th><th>Status</th><th></th></tr></thead><tbody id="mtb"></tbody></table></div>
+  </div>
+
+  <div id="qr" class="tp" hidden>
+    <div class="card" style="padding:1.2rem;margin-bottom:1.5rem;max-width:520px">
+      <label>Website address (your Netlify URL)</label><input id="qu">
+      <label>Number of tables</label><input id="qn" type="number" min="1" max="200" value="10">
+      <div class="acts"><button class="btn" id="qg">Generate QR codes</button><button class="btn ghost" onclick="print()">Print all</button></div></div>
+    <div class="qrs" id="qg2"></div></div>
+</div></div>
+<script type="module" src="admin.js"></script>
+</body></html>

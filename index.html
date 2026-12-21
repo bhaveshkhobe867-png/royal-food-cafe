@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Royal Food Cafe | Order from your table</title>
+<meta name="description" content="Scan, browse and order fresh food at Royal Food Cafe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<nav>
+  <a href="#home" class="logo">Royal Food Cafe</a>
+  <ul id="links">
+    <li><a href="#home">Home</a></li><li><a href="#about">About Us</a></li><li><a href="#menu">Food Menu</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#contact">Contact Us</a></li>
+  </ul>
+  <div class="nr"><span class="tbadge" id="tb" hidden></span><button class="burger" id="bg" aria-label="Menu">☰</button></div>
+</nav>
+
+<section class="page" id="home">
+  <div class="hero"><div>
+    <h1>Fine food, served to your table.</h1>
+    <p>Scan the code on your table, choose your dishes and we start cooking right away.</p>
+    <a class="btn" href="#menu">Order now</a><a class="btn ghost" href="#about">Our story</a>
+  </div></div>
+  <div class="sec"><h2>Chef's favourites</h2><p class="sub">A few dishes our guests order again and again.</p><div class="grid" id="feat"><p class="empty">Loading menu…</p></div></div>
+</section>
+
+<section class="page" id="about" hidden>
+  <div class="sec two">
+    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=80" alt="Plated dish at Royal Food Cafe">
+    <div><h2>About Royal Food Cafe</h2><p class="sub">Royal Food Cafe serves freshly cooked meals made with quality ingredients and prepared to order. Our kitchen takes your order the moment you place it, so every plate reaches you hot. Order from your phone, relax, and we bring it to your table.</p><a class="btn" href="#menu">See the menu</a></div>
+  </div>
+</section>
+
+<section class="page" id="menu" hidden>
+  <div class="sec"><h2>Food menu</h2><p class="sub">Pick a category, add dishes to your cart and place your order.</p>
+    <div class="chips" id="chips"></div><div class="grid" id="grid"></div></div>
+</section>
+
+<section class="page" id="gallery" hidden>
+  <div class="sec"><h2>Gallery</h2><p class="sub">A look at our food and our dining room.</p><div class="gal" id="gal"></div></div>
+</section>
+
+<section class="page" id="contact" hidden>
+  <div class="sec"><h2>Contact us</h2><p class="sub">Edit these details in index.html to match your cafe.</p>
+    <div class="info">
+      <div><h3>Visit</h3><p>Royal Food Cafe, Main Road, Nagpur, Maharashtra</p><br><a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Royal+Food+Cafe+Nagpur">Open in Maps</a></div>
+      <div><h3>Call</h3><p>+91 00000 00000</p><br><a class="btn sm" href="tel:+910000000000">Call now</a></div>
+      <div><h3>WhatsApp</h3><p>Questions or bookings</p><br><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/910000000000">Chat</a></div>
+      <div><h3>Hours</h3><p>Every day, 10:00 AM to 11:00 PM</p></div>
+    </div></div>
+</section>
+
+<footer>© <span id="yr"></span> Royal Food Cafe</footer>
+<div class="fab"><button class="btn" id="cartBtn">Cart <span class="cnt" id="cc">0</span></button></div>
+
+<div class="dr" id="drawer" hidden><div>
+  <h3>Your order <button class="x" data-close>×</button></h3>
+  <div id="lines"></div>
+  <div id="sum"></div>
+  <label for="cn">Your name</label><input id="cn" maxlength="40" autocomplete="name">
+  <label for="tn">Table number</label><input id="tn" type="number" min="1" inputmode="numeric">
+  <label for="nt">Note for the kitchen (optional)</label><input id="nt" maxlength="120">
+  <button class="btn" style="width:100%" id="place">Place order</button>
+</div></div>
+
+<div class="dr" id="billw" hidden><div id="bill"></div></div>
+<script type="module" src="app.js"></script>
+</body></html>
